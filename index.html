@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>אדרת</title>
 <meta name="apple-mobile-web-app-title" content="אדרת">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#2b2b2b">
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -34,12 +37,13 @@
 <script>
   var APP = 'https://script.google.com/macros/s/AKfycbzbl6I9Wyn7JItPIL1BrS6yAdFGaJHfgRW5QAN8S8nxkkkg_Fdve__l-WapCnw4blLODg/exec';
   document.getElementById('go').href = APP;
-  if (/setup/.test(location.search)) {
-    // Setup page: show instructions and drop "?setup" from the address, so the saved icon opens the app directly.
-    history.replaceState(null, '', location.pathname);
+  // Opened from the home-screen icon (web-app mode) → straight into the system.
+  // Opened in a normal browser tab → stay here, so "Add to Home Screen" saves THIS page with the Aderet icon.
+  var standalone = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  if (standalone && !/setup/.test(location.search)) location.replace(APP);
+  else {
+    if (location.search) history.replaceState(null, '', location.pathname);
     document.getElementById('m').hidden = false;
-  } else {
-    location.replace(APP);
   }
 </script>
 </body>

@@ -2,7 +2,7 @@
   "name": "אדרת · הזמנות ומשלוחים",
   "short_name": "אדרת",
   "start_url": "./",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#f4ead5",
   "theme_color": "#2b2b2b",
   "lang": "he",
