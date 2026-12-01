@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אדרת</title>
+<meta name="apple-mobile-web-app-title" content="אדרת">
+<meta name="theme-color" content="#2b2b2b">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  body{margin:0;background:#f4ead5;color:#2b2b2b;font-family:Assistant,Arial,sans-serif;text-align:center}
+  main{max-width:420px;margin:auto;padding:40px 16px}
+  img{width:96px;height:96px;border-radius:22px}
+  h1{font-size:22px;margin:16px 0 8px}
+  p,li{line-height:1.7;font-size:16px}
+  ol{text-align:right;padding-right:20px}
+  a.btn{display:inline-block;margin-top:16px;padding:14px 28px;background:#2b2b2b;color:#f4ead5;border-radius:10px;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<main id="m" hidden>
+  <img src="apple-touch-icon.png" alt="">
+  <h1>אדרת · הזמנות ומשלוחים</h1>
+  <p>להוספת אייקון למסך הבית:</p>
+  <ol>
+    <li><b>אייפון:</b> ב-Safari, לחיצה על כפתור השיתוף ואז "הוסף למסך הבית".</li>
+    <li><b>אנדרואיד:</b> ב-Chrome, שלוש הנקודות ואז "הוסף למסך הבית".</li>
+  </ol>
+  <a class="btn" id="go" href="#">כניסה למערכת</a>
+</main>
+<script>
+  var APP = 'https://script.google.com/macros/s/AKfycbzbl6I9Wyn7JItPIL1BrS6yAdFGaJHfgRW5QAN8S8nxkkkg_Fdve__l-WapCnw4blLODg/exec';
+  document.getElementById('go').href = APP;
+  if (/setup/.test(location.search)) {
+    // Setup page: show instructions and drop "?setup" from the address, so the saved icon opens the app directly.
+    history.replaceState(null, '', location.pathname);
+    document.getElementById('m').hidden = false;
+  } else {
+    location.replace(APP);
+  }
+</script>
+</body>
+</html>
